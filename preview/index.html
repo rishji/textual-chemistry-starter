@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Textual Chemistry Sample Preview</title>
+    <link rel="stylesheet" href="../site/styles.css" />
+    <style>
+      .preview-hero {
+        min-height: 0;
+      }
+
+      .preview-hero .script {
+        max-width: 54rem;
+      }
+
+      .preview-receipt-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .preview-receipt-grid .stat {
+        min-height: 8.25rem;
+      }
+
+      .preview-breakdowns {
+        display: grid;
+        gap: 1rem;
+        margin-top: 1.25rem;
+      }
+
+      .preview-breakdown {
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      .preview-breakdown-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: baseline;
+      }
+
+      .preview-breakdown-head span {
+        color: var(--green-dark);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 0.72rem;
+        font-weight: 800;
+      }
+
+      .preview-breakdown-bar {
+        display: grid;
+        grid-template-columns: var(--left-width, 50%) 1fr;
+        min-height: 1.85rem;
+        overflow: hidden;
+        border: 2px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.45);
+      }
+
+      .preview-breakdown-fill {
+        min-width: 0;
+      }
+
+      .preview-breakdown-fill.left {
+        background: var(--green-dark);
+      }
+
+      .preview-breakdown-fill.right {
+        background: var(--green);
+      }
+
+      .preview-rhythm {
+        grid-template-columns: minmax(0, 2fr) minmax(260px, 0.62fr);
+        align-items: start;
+      }
+
+      .preview-rhythm .script {
+        max-width: 58rem;
+      }
+
+      .preview-rhythm .bar-chart {
+        gap: 0.45rem;
+        min-height: 24rem;
+        padding-top: 0.75rem;
+        overflow-x: auto;
+        width: 100%;
+      }
+
+      .preview-rhythm .bar {
+        min-width: 4.55rem;
+      }
+
+      .preview-rhythm .note-card {
+        margin-top: 0.2rem;
+        min-height: 0;
+      }
+
+      @media (max-width: 980px) {
+        .preview-receipt-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .preview-rhythm {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .preview-receipt-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="siteLabel">Person A + Person B</p>
+        <h1 id="siteTitle">Textual Chemistry</h1>
+      </div>
+      <nav>
+        <a href="#rhythm">Rhythm</a>
+        <a href="#words">Words</a>
+        <a href="#origins">Origins</a>
+        <a href="#topicMix">Topics</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="sheet hero preview-hero" data-module="hero">
+        <p class="eyebrow">Sample public preview</p>
+        <h2 id="heroHeadline">85.5% of days had a message.</h2>
+        <p class="script" id="heroCopy">
+          Across one sample year, this draft shows how merged iMessage and WhatsApp analytics can become a reviewable story site.
+        </p>
+        <div class="preview-receipt-grid" id="statsGrid"></div>
+        <div class="preview-breakdowns">
+          <div class="preview-breakdown">
+            <div class="preview-breakdown-head">
+              <span id="senderLeftLabel">Person A</span>
+              <span>messages by sender</span>
+              <span id="senderRightLabel">Person B</span>
+            </div>
+            <div class="preview-breakdown-bar" id="senderBreakdownBar"></div>
+          </div>
+          <div class="preview-breakdown">
+            <div class="preview-breakdown-head">
+              <span id="sourceLeftLabel">iMessage</span>
+              <span>messages by source</span>
+              <span id="sourceRightLabel">WhatsApp</span>
+            </div>
+            <div class="preview-breakdown-bar" id="sourceBreakdownBar"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet split preview-rhythm" id="rhythm" data-module="monthlyRhythm">
+        <div>
+          <p class="eyebrow">Messages by month</p>
+          <h2>The shape of the year</h2>
+          <p class="script">A generated draft can identify the busiest chapters before a user edits the story copy.</p>
+          <div class="bar-chart" id="yearChart"></div>
+        </div>
+        <div class="note-card" id="busiestMonth"></div>
+      </section>
+
+      <section class="sheet" id="heatmapSection" data-module="heatmap">
+        <p class="eyebrow">When messages happen</p>
+        <h2>The daily rhythm</h2>
+        <p class="script">Each square is one hour of one weekday, shaded by sample message volume.</p>
+        <div class="heatmap-wrap">
+          <div class="heatmap" id="heatmap"></div>
+        </div>
+        <div class="legend">
+          <span>Quiet</span><i></i><i></i><i></i><i></i><i></i><span>Loud</span>
+        </div>
+        <div class="selection-row">
+          <div class="selection-card" id="heatSelection">Select a square</div>
+          <div class="selection-card accent">All sample messages<br /><strong id="allMessages">8,420</strong></div>
+        </div>
+      </section>
+
+      <section class="sheet" id="words" data-module="termsOfEndearment">
+        <p class="eyebrow">Terms of endearment</p>
+        <h2>Recurring language</h2>
+        <div class="feature-count" id="featureTerm"></div>
+        <div class="terms-grid" id="termsGrid"></div>
+      </section>
+
+      <section class="sheet" data-module="emojis">
+        <p class="eyebrow">Top emoji</p>
+        <h2>The reaction shelf</h2>
+        <div class="emoji-grid" id="emojiGrid"></div>
+      </section>
+
+      <section class="sheet split" id="origins" data-module="firstMentions">
+        <div>
+          <p class="eyebrow">First mentions</p>
+          <h2>When words entered the chat</h2>
+          <div class="origin-list" id="originList"></div>
+        </div>
+        <div class="note-card">
+          <p class="eyebrow">Review gate</p>
+          <strong>Draft</strong>
+          <span>First mentions use reviewed sample snippets here.</span>
+        </div>
+      </section>
+
+      <section class="sheet" id="topicMix" data-module="categories">
+        <p class="eyebrow">Topic mix</p>
+        <h2>What the messages are about</h2>
+        <div class="topic-mix">
+          <div class="donut" id="categoryDonut"></div>
+          <div class="category-bars" id="categoryBars"></div>
+        </div>
+      </section>
+
+      <section class="sheet" data-module="eras">
+        <p class="eyebrow">Conversation eras</p>
+        <h2>The chapters</h2>
+        <div class="era-list" id="eraList"></div>
+      </section>
+    </main>
+
+    <script src="./sample-data.js"></script>
+    <script src="./preview-app.js"></script>
+  </body>
+</html>

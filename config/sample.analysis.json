@@ -1,0 +1,47 @@
+{
+  "people": {
+    "personA": {
+      "displayName": "Me",
+      "aliases": ["Me", "My Name"]
+    },
+    "personB": {
+      "displayName": "Partner",
+      "aliases": ["Partner", "Partner Name"]
+    }
+  },
+  "relationshipStart": "2024-01-01",
+  "publicTitle": "Textual Chemistry",
+  "sources": [
+    {
+      "type": "imessage",
+      "chatId": 1,
+      "dbPath": "data/private/messages/chat.db"
+    },
+    {
+      "type": "whatsapp_txt",
+      "path": "data/private/whatsapp/chat.txt",
+      "timezone": "America/Los_Angeles"
+    }
+  ],
+  "termsOfEndearment": {
+    "enabled": true,
+    "terms": {
+      "cutie": ["cutie", "cutie pie", "cutiepie"],
+      "love": ["love", "love you", "lovey"],
+      "babe": ["babe", "baby"],
+      "sweetheart": ["sweetheart", "sweetie"],
+      "honey": ["honey", "hun"]
+    }
+  },
+  "conversationCategories": {
+    "affection": ["love you", "miss you", "proud of you", "thinking of you", "hug", "kiss", "cute"],
+    "logistics": ["call", "text me", "schedule", "calendar", "reservation", "book", "plan", "time", "meeting", "address"],
+    "humor": ["lol", "haha", "lmao", "hehe", "joke", "funny", "silly"],
+    "travel": ["flight", "airport", "hotel", "trip", "train", "drive", "passport", "luggage", "boarding"],
+    "milestones": ["anniversary", "proposal", "wedding", "engaged", "moving", "home", "family", "parents"]
+  },
+  "publish": {
+    "includeSnippets": false,
+    "maxSnippetLength": 180
+  }
+}

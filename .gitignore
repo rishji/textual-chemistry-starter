@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Private local inputs and generated analysis.
+data/private/
+config/*.local.json
+
+# Local brainstorming/mockup companion files.
+.superpowers/
