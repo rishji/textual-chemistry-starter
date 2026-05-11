@@ -89,9 +89,6 @@
       }
 
       .preview-rhythm {
-        width: min(1280px, calc(100vw - 1.5rem));
-        margin-left: 50%;
-        transform: translateX(-50%);
         grid-template-columns: minmax(0, 1fr) minmax(220px, 0.28fr);
         align-items: start;
       }
@@ -104,12 +101,12 @@
         gap: clamp(0.55rem, 1.1vw, 1rem);
         min-height: 24rem;
         padding-top: 0.75rem;
-        overflow-x: auto;
+        overflow: hidden;
         width: 100%;
       }
 
       .preview-rhythm .bar {
-        min-width: clamp(54px, 6vw, 82px);
+        min-width: 0;
       }
 
       .preview-rhythm .note-card {
@@ -124,9 +121,6 @@
 
         .preview-rhythm {
           grid-template-columns: 1fr;
-          width: 100%;
-          margin-left: 0;
-          transform: none;
         }
 
         .preview-breakdowns {

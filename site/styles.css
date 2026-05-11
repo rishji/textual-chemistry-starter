@@ -59,7 +59,7 @@ body {
 }
 
 main {
-  width: min(980px, calc(100% - 1.5rem));
+  width: min(1280px, calc(100% - 1.5rem));
   margin: 2rem auto 5rem;
   display: grid;
   gap: 1.5rem;
@@ -231,9 +231,6 @@ h2 {
 }
 
 .rhythm-sheet {
-  width: min(1280px, calc(100vw - 1.5rem));
-  margin-left: 50%;
-  transform: translateX(-50%);
   grid-template-columns: minmax(0, 1fr) minmax(220px, 0.28fr);
   align-items: start;
 }
@@ -243,7 +240,7 @@ h2 {
 }
 
 .rhythm-sheet .bar {
-  min-width: clamp(54px, 6vw, 82px);
+  min-width: 0;
 }
 
 .note-card {
@@ -262,7 +259,7 @@ h2 {
   display: flex;
   align-items: end;
   gap: 1rem;
-  overflow-x: auto;
+  overflow: hidden;
   min-height: 290px;
   padding-top: 2rem;
   border-bottom: 2px solid var(--line);
@@ -573,9 +570,7 @@ h2 {
   }
 
   .rhythm-sheet {
-    width: 100%;
-    margin-left: 0;
-    transform: none;
+    grid-template-columns: 1fr;
   }
 
   .selection-card.accent {
