@@ -44,17 +44,19 @@ function renderStats() {
     data.totals.senderBreakdown,
     document.querySelector("#senderBreakdownBar"),
     document.querySelector("#senderLeftLabel"),
-    document.querySelector("#senderRightLabel")
+    document.querySelector("#senderRightLabel"),
+    document.querySelector("#senderBreakdownCounts")
   );
   renderBreakdown(
     data.totals.sourceBreakdown,
     document.querySelector("#sourceBreakdownBar"),
     document.querySelector("#sourceLeftLabel"),
-    document.querySelector("#sourceRightLabel")
+    document.querySelector("#sourceRightLabel"),
+    document.querySelector("#sourceBreakdownCounts")
   );
 }
 
-function renderBreakdown(entries, barNode, leftLabelNode, rightLabelNode) {
+function renderBreakdown(entries, barNode, leftLabelNode, rightLabelNode, countNode) {
   const [[leftName, leftValue], [rightName, rightValue]] = entries;
   const total = leftValue + rightValue;
   const leftPct = total === 0 ? 50 : Math.round((leftValue / total) * 100);
@@ -65,6 +67,7 @@ function renderBreakdown(entries, barNode, leftLabelNode, rightLabelNode) {
     <div class="preview-breakdown-fill left"></div>
     <div class="preview-breakdown-fill right"></div>
   `;
+  countNode.innerHTML = `<span>${fmt.format(leftValue)}</span><span>${fmt.format(rightValue)}</span>`;
 }
 
 function renderMessageChart() {

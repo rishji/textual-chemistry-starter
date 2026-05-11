@@ -27,18 +27,43 @@ function renderStats() {
     [`${data.totals.activePct}%`, "days with a text"],
     [fmt.format(data.totals.attachments), "attachments"]
   ];
-  if (data.totals.senderBreakdown) {
-    stats.push([data.totals.senderBreakdown.map(([sender, count]) => `${sender}: ${fmt.format(count)}`).join(" · "), "sender split"]);
-  }
-  if (data.totals.sourceBreakdown) {
-    stats.push([data.totals.sourceBreakdown.map(([source, count]) => `${source}: ${fmt.format(count)}`).join(" · "), "source split"]);
-  }
   const grid = document.querySelector("#statsGrid");
   stats.forEach(([number, label]) => {
     const card = el("div", "stat");
     card.innerHTML = `<div><strong>${number}</strong><span>${label}</span></div>`;
     grid.appendChild(card);
   });
+
+  const breakdownGrid = document.querySelector("#breakdownGrid");
+  if (data.totals.senderBreakdown) {
+    breakdownGrid.appendChild(renderBreakdown("Sender split", data.totals.senderBreakdown));
+  }
+  if (data.totals.sourceBreakdown) {
+    breakdownGrid.appendChild(renderBreakdown("Source split", data.totals.sourceBreakdown));
+  }
+}
+
+function renderBreakdown(label, entries) {
+  const total = entries.reduce((sum, [, count]) => sum + count, 0);
+  const leftPct = total === 0 ? 50 : Math.round((entries[0][1] / total) * 100);
+  const rightPct = 100 - leftPct;
+  const card = el("div", "breakdown-card");
+  card.innerHTML = `
+    <div class="breakdown-label">
+      <span>${entries[0][0]} ${leftPct}%</span>
+      <strong>${label}</strong>
+      <span>${entries[1][0]} ${rightPct}%</span>
+    </div>
+    <div class="breakdown-bar" style="--left-width: ${leftPct}%">
+      <i class="left"></i>
+      <i class="right"></i>
+    </div>
+    <div class="breakdown-counts">
+      <span>${fmt.format(entries[0][1])}</span>
+      <span>${fmt.format(entries[1][1])}</span>
+    </div>
+  `;
+  return card;
 }
 
 function renderMessageChart() {

@@ -21,9 +21,13 @@ Treat this file as private until reviewed.
 Use the preview or site locally:
 
 ```sh
-python3 -m http.server 5179 --directory preview
 python3 -m http.server 5179 --directory site
+python3 -m http.server 5180 --directory .
 ```
+
+Open the public site at `http://localhost:5179` and the review preview at
+`http://localhost:5180/preview/`. The preview must be served from the repository
+root so it can load the shared stylesheet.
 
 Review:
 

@@ -27,13 +27,18 @@
 
       .preview-breakdowns {
         display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1rem;
         margin-top: 1.25rem;
       }
 
       .preview-breakdown {
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.18);
         display: grid;
         gap: 0.55rem;
+        padding: 1.1rem;
       }
 
       .preview-breakdown-head {
@@ -54,7 +59,7 @@
       .preview-breakdown-bar {
         display: grid;
         grid-template-columns: var(--left-width, 50%) 1fr;
-        min-height: 1.85rem;
+        min-height: 2.2rem;
         overflow: hidden;
         border: 2px solid var(--line);
         border-radius: 999px;
@@ -70,11 +75,24 @@
       }
 
       .preview-breakdown-fill.right {
-        background: var(--green);
+        background: var(--gold);
+      }
+
+      .preview-breakdown-counts {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        color: var(--green);
+        font-family: "Bradley Hand", "Segoe Print", cursive;
+        font-size: clamp(1.75rem, 4vw, 2.8rem);
+        line-height: 1;
       }
 
       .preview-rhythm {
-        grid-template-columns: minmax(0, 2fr) minmax(260px, 0.62fr);
+        width: min(1280px, calc(100vw - 1.5rem));
+        margin-left: 50%;
+        transform: translateX(-50%);
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 0.28fr);
         align-items: start;
       }
 
@@ -83,7 +101,7 @@
       }
 
       .preview-rhythm .bar-chart {
-        gap: 0.45rem;
+        gap: clamp(0.55rem, 1.1vw, 1rem);
         min-height: 24rem;
         padding-top: 0.75rem;
         overflow-x: auto;
@@ -91,7 +109,7 @@
       }
 
       .preview-rhythm .bar {
-        min-width: 4.55rem;
+        min-width: clamp(54px, 6vw, 82px);
       }
 
       .preview-rhythm .note-card {
@@ -105,6 +123,13 @@
         }
 
         .preview-rhythm {
+          grid-template-columns: 1fr;
+          width: 100%;
+          margin-left: 0;
+          transform: none;
+        }
+
+        .preview-breakdowns {
           grid-template-columns: 1fr;
         }
       }
@@ -146,6 +171,7 @@
               <span id="senderRightLabel">Person B</span>
             </div>
             <div class="preview-breakdown-bar" id="senderBreakdownBar"></div>
+            <div class="preview-breakdown-counts" id="senderBreakdownCounts"></div>
           </div>
           <div class="preview-breakdown">
             <div class="preview-breakdown-head">
@@ -154,6 +180,7 @@
               <span id="sourceRightLabel">WhatsApp</span>
             </div>
             <div class="preview-breakdown-bar" id="sourceBreakdownBar"></div>
+            <div class="preview-breakdown-counts" id="sourceBreakdownCounts"></div>
           </div>
         </div>
       </section>

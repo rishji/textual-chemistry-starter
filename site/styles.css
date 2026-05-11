@@ -123,7 +123,15 @@ h2 {
   margin-top: 2rem;
 }
 
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
 .stat,
+.breakdown-card,
 .note-card,
 .feature-count,
 .selection-card,
@@ -160,11 +168,82 @@ h2 {
   font-weight: 800;
 }
 
+.breakdown-card {
+  padding: 1.1rem;
+}
+
+.breakdown-label,
+.breakdown-counts {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.breakdown-label {
+  color: var(--green-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.breakdown-label strong {
+  color: var(--ink);
+  text-align: center;
+}
+
+.breakdown-bar {
+  display: grid;
+  grid-template-columns: var(--left-width, 50%) 1fr;
+  height: 2.2rem;
+  margin: 0.9rem 0 0.7rem;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.breakdown-bar i {
+  min-width: 0;
+}
+
+.breakdown-bar .left {
+  background: var(--green-dark);
+}
+
+.breakdown-bar .right {
+  background: var(--gold);
+}
+
+.breakdown-counts {
+  color: var(--green);
+  font-family: "Bradley Hand", "Segoe Print", cursive;
+  font-size: clamp(1.75rem, 4vw, 2.8rem);
+  line-height: 1;
+}
+
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.7fr);
   gap: 2rem;
   align-items: center;
+}
+
+.rhythm-sheet {
+  width: min(1280px, calc(100vw - 1.5rem));
+  margin-left: 50%;
+  transform: translateX(-50%);
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.28fr);
+  align-items: start;
+}
+
+.rhythm-sheet .bar-chart {
+  gap: clamp(0.55rem, 1.1vw, 1rem);
+}
+
+.rhythm-sheet .bar {
+  min-width: clamp(54px, 6vw, 82px);
 }
 
 .note-card {
@@ -486,10 +565,17 @@ h2 {
   }
 
   .stats-grid,
+  .breakdown-grid,
   .terms-grid,
   .emoji-grid,
   .snippet-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rhythm-sheet {
+    width: 100%;
+    margin-left: 0;
+    transform: none;
   }
 
   .selection-card.accent {
@@ -503,6 +589,7 @@ h2 {
 
 @media (max-width: 480px) {
   .stats-grid,
+  .breakdown-grid,
   .terms-grid,
   .emoji-grid,
   .snippet-grid {

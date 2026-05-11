@@ -57,10 +57,11 @@ Generated outputs should stay under `data/private/processed/` until reviewed.
 The checked-in preview uses fictional data:
 
 ```sh
-python3 -m http.server 5179 --directory preview
+python3 -m http.server 5180 --directory .
 ```
 
-Open `http://localhost:5179` in a browser.
+Open `http://localhost:5180/preview/` in a browser. The preview imports the
+shared site stylesheet, so it must be served from the repository root.
 
 The public demo site is under `site/`:
 
