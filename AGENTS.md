@@ -48,6 +48,8 @@ site/                      # static public/demo site
 - Use `config/sample.analysis.json` and docs as the public examples.
 - Local config may include aliases, local file paths, chat IDs, topic keywords,
   and publishing preferences.
+- When helping a fresh clone, use `docs/AGENT_CONFIGURATION_GUIDE.md` to
+  interview the user and create `config/analysis.local.json`.
 
 ## Data Handling
 
@@ -69,6 +71,28 @@ python3 scripts/analyze-messages/imessage_analyzer.py --topic-snippets
 ```
 
 Generated private outputs should stay under `data/private/processed/`.
+
+## Fresh Clone Agent Flow
+
+When a user opens a fresh clone in Claude, Codex, or another coding agent, assume
+there is no private data in the repo yet.
+
+1. Read `AGENTS.md`, `README.md`, `config/sample.analysis.json`, and
+   `docs/AGENT_CONFIGURATION_GUIDE.md`.
+2. Show the sample site or preview first so the user understands the output:
+
+   ```sh
+   python3 -m http.server 5179 --directory site
+   python3 -m http.server 5180 --directory .
+   ```
+
+3. Guide the user through configuration one question at a time. Do not ask for
+   raw message text or pasted exports.
+4. Help the user place private files under `data/private/`.
+5. Write `config/analysis.local.json` only after the user confirms the answers.
+6. Run local analysis commands against private local files.
+7. Treat generated outputs as private until the user reviews and approves them.
+8. Keep snippets disabled unless the user explicitly enables reviewed snippets.
 
 ## Verification
 

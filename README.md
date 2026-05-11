@@ -12,6 +12,29 @@ The starter supports local analysis of:
 
 The public repository contains only code, docs, and fictional sample data.
 
+## Start With Claude Or Codex
+
+This starter is designed for a fresh clone opened directly in a coding agent.
+There is no private data in the repo when you clone it.
+
+Recommended first prompt:
+
+```text
+Help me configure Textual Chemistry Starter for my own local chat exports.
+Read AGENTS.md and docs/AGENT_CONFIGURATION_GUIDE.md first. Ask me one
+configuration question at a time. Do not ask me to paste raw message text,
+WhatsApp exports, iMessage database contents, attachments, or private processed
+JSON.
+```
+
+The agent should help you:
+
+1. run the fictional sample demo,
+2. create `config/analysis.local.json`,
+3. place private exports under `data/private/`,
+4. run local-only analysis,
+5. review outputs before anything is published.
+
 ## Privacy Model
 
 Raw exports stay local. Do not commit copied databases, WhatsApp exports,
@@ -39,6 +62,10 @@ terms, categories, and publish preferences. Keep this file private.
 
 For iMessage setup, see [docs/IMESSAGE_SETUP.md](docs/IMESSAGE_SETUP.md).
 
+If you are using a coding agent, use
+[docs/AGENT_CONFIGURATION_GUIDE.md](docs/AGENT_CONFIGURATION_GUIDE.md) instead
+of filling out the config by hand.
+
 ## Analyze Locally
 
 Examples:
@@ -54,7 +81,15 @@ Generated outputs should stay under `data/private/processed/` until reviewed.
 
 ## Preview
 
-The checked-in preview uses fictional data:
+The public demo site is fictional and can be run immediately after clone:
+
+```sh
+python3 -m http.server 5179 --directory site
+```
+
+Open `http://localhost:5179`.
+
+The checked-in review preview also uses fictional data:
 
 ```sh
 python3 -m http.server 5180 --directory .
@@ -62,12 +97,6 @@ python3 -m http.server 5180 --directory .
 
 Open `http://localhost:5180/preview/` in a browser. The preview imports the
 shared site stylesheet, so it must be served from the repository root.
-
-The public demo site is under `site/`:
-
-```sh
-python3 -m http.server 5179 --directory site
-```
 
 ## Publishing
 

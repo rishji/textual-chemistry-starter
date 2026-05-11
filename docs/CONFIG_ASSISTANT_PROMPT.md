@@ -2,6 +2,11 @@
 
 Use this prompt with an LLM to help create `config/analysis.local.json`.
 
+For coding agents working inside this repository, prefer
+[`AGENT_CONFIGURATION_GUIDE.md`](./AGENT_CONFIGURATION_GUIDE.md). This file is a
+portable prompt for chat interfaces; the agent guide is the built-in repo
+workflow.
+
 Do not paste raw message exports, copied iMessage databases, attachments, or
 private processed JSON into an LLM. This prompt only needs labels, local file
 paths, aliases, keywords, and publishing preferences.
