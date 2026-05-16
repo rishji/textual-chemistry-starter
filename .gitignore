@@ -6,5 +6,9 @@ __pycache__/
 data/private/
 config/*.local.json
 
+# Generated site data — written by export-site-data.py, not committed.
+data/public/draft-site-data.json
+site/data.js
+
 # Local brainstorming/mockup companion files.
 .superpowers/

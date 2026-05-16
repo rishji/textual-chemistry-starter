@@ -5,16 +5,17 @@ public data.
 
 ## Generate Draft Site Data
 
-Run local analysis against files in `data/private/`. Draft public data should
-not include raw exports or unreviewed snippets.
+Run local analysis against files in `data/private/`, then export to a draft:
 
-Recommended draft target:
-
-```text
-data/public/draft-site-data.json
+```sh
+python3 scripts/analyze-messages/imessage_analyzer.py --aggregate-monthly
+python3 scripts/analyze-messages/imessage_analyzer.py --topic-snippets
+python3 scripts/export-site-data.py
 ```
 
-Treat this file as private until reviewed.
+This writes `data/public/draft-site-data.json`. Treat it as private until
+reviewed. The heatmap and first-mentions modules are disabled in the export
+because they require cross-tabulated or manually reviewed data.
 
 ## Review The Preview
 

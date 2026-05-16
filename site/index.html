@@ -24,8 +24,8 @@
     <main>
       <section class="sheet hero">
         <p class="eyebrow">By the numbers</p>
-        <h2>90.2% of our days had a text.</h2>
-        <p class="script">
+        <h2 id="heroStat">90.2% of our days had a text.</h2>
+        <p class="script" id="heroSubtitle">
           A fictional sample dataset showing how daily rhythm, words, and reviewed story modules can become a publishable site.
         </p>
         <div class="stats-grid" id="statsGrid"></div>
@@ -39,7 +39,7 @@
           <p class="script">The demo starts with steady check-ins, builds into a peak season, and settles into a durable cadence.</p>
           <div class="bar-chart" id="yearChart"></div>
         </div>
-        <div class="note-card">
+        <div class="note-card" id="busiestChapter">
           <p class="eyebrow">Busiest chapter</p>
           <strong>July 2025</strong>
           <span>1,456 messages · 31 active days</span>
@@ -62,18 +62,18 @@
         </div>
       </section>
 
-      <section class="sheet" id="words">
-        <p class="eyebrow">What we say</p>
+      <section class=”sheet” id=”words”>
+        <p class=”eyebrow”>What we say</p>
         <h2>Terms of Endearment</h2>
-        <div class="feature-count">
-          <p>“cutie” appears</p>
+        <div class=”feature-count” id=”featureCount”>
+          <p>”cutie” appears</p>
           <strong>1,026</strong>
-          <span>times, across 1,007 messages.</span>
+          <span>times.</span>
         </div>
         <div class="terms-grid" id="termsGrid"></div>
       </section>
 
-      <section class="sheet">
+      <section class="sheet" id="emojis">
         <p class="eyebrow">Top emoji</p>
         <h2>The reaction shelf</h2>
         <div class="emoji-grid" id="emojiGrid"></div>
@@ -101,7 +101,7 @@
         </div>
       </section>
 
-      <section class="sheet">
+      <section class="sheet" id="eras">
         <p class="eyebrow">Conversation eras</p>
         <h2>The chapters</h2>
         <div class="era-list" id="eraList"></div>
@@ -114,7 +114,8 @@
       </section>
     </main>
 
-    <script src="./data.js"></script>
+    <script src="./data.sample.js"></script>
+    <script src="./data.js" onerror="void 0"></script>
     <script src="./app.js"></script>
   </body>
 </html>

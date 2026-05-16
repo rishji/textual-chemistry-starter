@@ -195,12 +195,49 @@ function renderSnippets() {
 if (data.meta?.label) {
   document.querySelector("#siteLabel").textContent = data.meta.label;
 }
+
+const heroStat = document.querySelector("#heroStat");
+if (heroStat && data.totals?.activePct !== undefined) {
+  heroStat.textContent = `${data.totals.activePct}% of our days had a text.`;
+}
+
+const heroSubtitle = document.querySelector("#heroSubtitle");
+if (heroSubtitle && data.meta?.subtitle) {
+  heroSubtitle.textContent = data.meta.subtitle;
+}
+
+const busiestChapter = document.querySelector("#busiestChapter");
+if (busiestChapter && data.months?.length) {
+  const peak = [...data.months].sort((a, b) => b.messages - a.messages)[0];
+  busiestChapter.querySelector("strong").textContent = peak.month;
+  busiestChapter.querySelector("span").textContent =
+    `${fmt.format(peak.messages)} messages · ${peak.activeDays} active days`;
+}
+
+const featureCount = document.querySelector("#featureCount");
+if (featureCount) {
+  if (data.terms?.length) {
+    const [term, count] = data.terms[0];
+    featureCount.querySelector("p").textContent = `"${term}" appears`;
+    featureCount.querySelector("strong").textContent = fmt.format(count);
+  } else {
+    featureCount.hidden = true;
+  }
+}
+
 renderStats();
 if (moduleEnabled("monthlyRhythm")) renderMessageChart();
+else hideSection("#rhythm");
 if (moduleEnabled("heatmap")) renderHeatmap();
+else hideSection("#heatmapSection");
 if (moduleEnabled("termsOfEndearment")) renderTerms();
+else hideSection("#words");
 if (moduleEnabled("emojis")) renderEmojis();
+else hideSection("#emojis");
 if (moduleEnabled("firstMentions")) renderOrigins();
+else hideSection("#origins");
 if (moduleEnabled("categories")) renderCategories();
+else hideSection("#topicMix");
 if (moduleEnabled("eras")) renderEras();
+else hideSection("#eras");
 renderSnippets();
