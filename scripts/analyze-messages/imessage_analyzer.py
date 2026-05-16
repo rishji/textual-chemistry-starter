@@ -352,12 +352,22 @@ def load_messages_from_config(loaded_config: AnalysisConfig) -> list[NormalizedM
     return sort_messages(messages)
 
 
-def tokenize(text: str) -> list[str]:
+def build_name_stop_words(config: AnalysisConfig) -> frozenset[str]:
+    tokens: set[str] = set()
+    for person in config.people.values():
+        for name in [person.display_name, *person.aliases]:
+            for part in re.findall(r"[a-zA-Z]+", name.lower()):
+                if len(part) > 2:
+                    tokens.add(part)
+    return frozenset(tokens)
+
+
+def tokenize(text: str, extra_stop_words: frozenset[str] = frozenset()) -> list[str]:
     text = re.sub(r"https?://\S+|www\.\S+", " ", text)
     return [
         token
         for token in re.findall(r"[a-zA-Z][a-zA-Z']{1,}", text.lower())
-        if is_content_token(token)
+        if is_content_token(token) and token not in extra_stop_words
     ]
 
 
@@ -534,7 +544,7 @@ def summarize_metadata(rows: list[Any]) -> dict[str, Any]:
     }
 
 
-def summarize_text(rows: list[Any]) -> dict[str, Any]:
+def summarize_text(rows: list[Any], extra_stop_words: frozenset[str] = frozenset()) -> dict[str, Any]:
     words: collections.Counter[str] = collections.Counter()
     emojis: collections.Counter[str] = collections.Counter()
     extracted = 0
@@ -548,7 +558,7 @@ def summarize_text(rows: list[Any]) -> dict[str, Any]:
             continue
         extracted += 1
         sender = message_sender(row)
-        row_words = tokenize(text)
+        row_words = tokenize(text, extra_stop_words)
         row_emojis = emoji_tokens(text)
         words.update(row_words)
         emojis.update(row_emojis)
@@ -825,14 +835,20 @@ def filter_messages_by_day(
     return filtered
 
 
-def aggregate_normalized_messages(messages: list[NormalizedMessage]) -> dict[str, Any]:
+def aggregate_normalized_messages(
+    messages: list[NormalizedMessage],
+    extra_stop_words: frozenset[str] = frozenset(),
+) -> dict[str, Any]:
     words: collections.Counter[str] = collections.Counter()
     emojis: collections.Counter[str] = collections.Counter()
     months: dict[str, list[NormalizedMessage]] = collections.defaultdict(list)
+    attachment_count = 0
     for message in messages:
-        words.update(tokenize(message.text))
+        words.update(tokenize(message.text, extra_stop_words))
         emojis.update(emoji_tokens(message.text))
         months[message.timestamp.strftime("%Y-%m")].append(message)
+        if message.has_attachments:
+            attachment_count += 1
 
     chronological = []
     for label in sorted(months):
@@ -860,6 +876,7 @@ def aggregate_normalized_messages(messages: list[NormalizedMessage]) -> dict[str
             "totalCalendarDays": metadata["totalCalendarDays"],
             "quietDays": metadata["quietDays"],
             "activeDayPct": metadata["activeDayPct"],
+            "attachments": attachment_count,
             "senderBreakdown": metadata["senderBreakdown"],
             "sourceBreakdown": metadata["sourceBreakdown"],
         },
@@ -896,9 +913,10 @@ def main() -> int:
     if args.config:
         loaded_config = load_analysis_config(args.config, PROJECT_ROOT)
         messages = filter_messages_by_day(load_messages_from_config(loaded_config), start_day, end_day)
+        name_stop_words = build_name_stop_words(loaded_config)
 
         if args.aggregate_monthly:
-            payload = aggregate_normalized_messages(messages)
+            payload = aggregate_normalized_messages(messages, extra_stop_words=name_stop_words)
             output_path = args.out / "merged-aggregate.json"
             write_json(output_path, payload)
             print(json.dumps({"output": str(output_path), "messages": len(messages)}, indent=2))
@@ -923,7 +941,7 @@ def main() -> int:
             "metadata": summarize_metadata(messages),
         }
         if args.include_text:
-            payload["text"] = summarize_text(messages)
+            payload["text"] = summarize_text(messages, extra_stop_words=name_stop_words)
         suffix = "text" if args.include_text else "metadata"
         output_path = args.out / f"merged-{label}-{suffix}.json"
         write_json(output_path, payload)

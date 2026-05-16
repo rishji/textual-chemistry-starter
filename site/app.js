@@ -235,7 +235,11 @@ else hideSection("#words");
 if (moduleEnabled("emojis")) renderEmojis();
 else hideSection("#emojis");
 if (moduleEnabled("firstMentions")) renderOrigins();
-else hideSection("#origins");
+else {
+  hideSection("#origins");
+  const originsLink = document.querySelector('nav a[href="#origins"]');
+  if (originsLink) originsLink.hidden = true;
+}
 if (moduleEnabled("categories")) renderCategories();
 else hideSection("#topicMix");
 if (moduleEnabled("eras")) renderEras();

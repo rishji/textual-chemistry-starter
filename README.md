@@ -33,7 +33,8 @@ The agent should help you:
 2. create `config/analysis.local.json`,
 3. place private exports under `data/private/`,
 4. run local-only analysis,
-5. review outputs before anything is published.
+5. export to a local site preview,
+6. review outputs before anything is published.
 
 ## Privacy Model
 
@@ -43,9 +44,10 @@ attachments, local config, private processed JSON, or unreviewed snippets.
 Use this separation:
 
 - `data/private/`: raw local inputs and private generated outputs
-- `data/public/draft-site-data.json`: generated draft data for review
+- `data/public/draft-site-data.json`: generated draft data for review (gitignored)
 - `data/public/site-data.json`: approved public data only
-- `site/data.js`: fictional demo data unless replaced with approved output
+- `site/data.sample.js`: fictional demo (tracked, always safe to commit)
+- `site/data.js`: your real exported data (gitignored, never committed)
 
 See [docs/PRIVACY_MODEL.md](docs/PRIVACY_MODEL.md).
 
@@ -68,16 +70,29 @@ of filling out the config by hand.
 
 ## Analyze Locally
 
-Examples:
-
 ```sh
-python3 scripts/analyze-messages/imessage_analyzer.py --month 2025-07
-python3 scripts/analyze-messages/imessage_analyzer.py --month 2025-07 --include-text
-python3 scripts/analyze-messages/imessage_analyzer.py --aggregate-monthly
-python3 scripts/analyze-messages/imessage_analyzer.py --topic-snippets
+python3 scripts/analyze-messages/imessage_analyzer.py --config config/analysis.local.json --aggregate-monthly
+python3 scripts/analyze-messages/imessage_analyzer.py --config config/analysis.local.json --topic-snippets
 ```
 
-Generated outputs should stay under `data/private/processed/` until reviewed.
+Generated outputs stay under `data/private/processed/` until reviewed.
+
+## Export to Site
+
+After analysis, export to a local site preview:
+
+```sh
+python3 scripts/export-site-data.py
+```
+
+Review `data/public/draft-site-data.json`, then push to the live site:
+
+```sh
+python3 scripts/export-site-data.py --write-site
+python3 -m http.server 5179 --directory site
+```
+
+`site/data.js` is gitignored — your real data never gets committed.
 
 ## Preview
 
@@ -102,10 +117,10 @@ shared site stylesheet, so it must be served from the repository root.
 
 Only publish reviewed public data. At a high level:
 
-1. Generate private analysis outputs locally.
-2. Create draft publishable data.
+1. Run analysis locally.
+2. Export draft with `python3 scripts/export-site-data.py`.
 3. Review all aggregates, labels, and snippets.
-4. Promote approved data to the public site.
+4. Promote with `--write-site` and verify locally.
 5. Publish the static site, for example with GitHub Pages.
 
 See [docs/PUBLISHING.md](docs/PUBLISHING.md).
@@ -116,7 +131,7 @@ See [docs/PUBLISHING.md](docs/PUBLISHING.md).
 python3 -m unittest discover scripts/analyze-messages -p 'test*.py'
 python3 -m py_compile scripts/analyze-messages/*.py
 node --check site/app.js
-node --check site/data.js
+node --check site/data.sample.js
 node --check preview/preview-app.js
 node --check preview/sample-data.js
 ```

@@ -72,7 +72,7 @@ def build_vow_data(config: dict, aggregate: dict, snippets: dict) -> dict:
         "yearsCovered": years_covered,
         "quietDays": totals_raw.get("quietDays", 0),
         "activePct": totals_raw.get("activeDayPct", 0),
-        "attachments": 0,
+        "attachments": totals_raw.get("attachments", 0),
         "senderBreakdown": sender_breakdown,
         "sourceBreakdown": source_breakdown,
     }

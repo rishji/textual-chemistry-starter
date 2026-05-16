@@ -91,8 +91,10 @@ there is no private data in the repo yet.
 4. Help the user place private files under `data/private/`.
 5. Write `config/analysis.local.json` only after the user confirms the answers.
 6. Run local analysis commands against private local files.
-7. Treat generated outputs as private until the user reviews and approves them.
-8. Keep snippets disabled unless the user explicitly enables reviewed snippets.
+7. Run `python3 scripts/export-site-data.py --write-site` to populate the local site.
+8. Serve `site/` on port 5179 so the user can review their real data in the browser.
+9. Treat generated outputs as private until the user reviews and approves them.
+10. Keep snippets disabled unless the user explicitly enables reviewed snippets.
 
 ## Verification
 
@@ -102,7 +104,7 @@ Use focused checks after relevant changes:
 python3 -m unittest discover scripts/analyze-messages -p 'test*.py'
 python3 -m py_compile scripts/analyze-messages/*.py
 node --check site/app.js
-node --check site/data.js
+node --check site/data.sample.js
 node --check preview/preview-app.js
 node --check preview/sample-data.js
 ```
