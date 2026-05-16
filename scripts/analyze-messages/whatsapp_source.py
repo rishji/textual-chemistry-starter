@@ -9,10 +9,10 @@ from message_model import NormalizedMessage
 
 
 DASH_RE = re.compile(
-    r"^(?P<date>\d{1,2}/\d{1,2}/\d{2,4}), (?P<time>\d{1,2}:\d{2}(?::\d{2})? ?[AP]M) - (?P<body>.*)$"
+    r"^(?P<date>\d{1,2}/\d{1,2}/\d{2,4}), (?P<time>\d{1,2}:\d{2}(?::\d{2})?\s*[AP]M) - (?P<body>.*)$"
 )
 BRACKET_RE = re.compile(
-    r"^\[(?P<date>\d{1,2}/\d{1,2}/\d{2,4}), (?P<time>\d{1,2}:\d{2}(?::\d{2})? ?[AP]M)\] (?P<body>.*)$"
+    r"^\[(?P<date>\d{1,2}/\d{1,2}/\d{2,4}), (?P<time>\d{1,2}:\d{2}(?::\d{2})?\s*[AP]M)\] (?P<body>.*)$"
 )
 SYSTEM_MESSAGES = (
     "messages and calls are end-to-end encrypted",
