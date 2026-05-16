@@ -83,6 +83,8 @@ def build_vow_data(config: dict, aggregate: dict, snippets: dict) -> dict:
     ]
 
     emojis = [[e, c] for e, c in aggregate.get("topEmojis", [])]
+    heatmap = aggregate.get("heatmap", [])
+    weekday_averages = aggregate.get("weekdayAverages", [])
 
     toe = snippets.get("termsOfEndearment", {})
     terms = []
@@ -106,7 +108,7 @@ def build_vow_data(config: dict, aggregate: dict, snippets: dict) -> dict:
     modules = {
         "hero": True,
         "monthlyRhythm": bool(months),
-        "heatmap": False,
+        "heatmap": bool(heatmap),
         "termsOfEndearment": bool(terms),
         "emojis": bool(emojis),
         "firstMentions": False,
@@ -130,8 +132,8 @@ def build_vow_data(config: dict, aggregate: dict, snippets: dict) -> dict:
         "modules": modules,
         "totals": totals,
         "months": months,
-        "weekdayAverages": [],
-        "heatmap": [],
+        "weekdayAverages": weekday_averages,
+        "heatmap": heatmap,
         "terms": terms,
         "emojis": emojis,
         "origins": [],

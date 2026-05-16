@@ -842,6 +842,9 @@ def aggregate_normalized_messages(
     words: collections.Counter[str] = collections.Counter()
     emojis: collections.Counter[str] = collections.Counter()
     months: dict[str, list[NormalizedMessage]] = collections.defaultdict(list)
+    # day_hour uses JS convention: 0=Sunday ... 6=Saturday
+    by_day_hour: collections.Counter[tuple[int, int]] = collections.Counter()
+    by_weekday_messages: collections.Counter[int] = collections.Counter()
     attachment_count = 0
     for message in messages:
         words.update(tokenize(message.text, extra_stop_words))
@@ -849,6 +852,10 @@ def aggregate_normalized_messages(
         months[message.timestamp.strftime("%Y-%m")].append(message)
         if message.has_attachments:
             attachment_count += 1
+        dow_js = (message.timestamp.weekday() + 1) % 7
+        hour = message.timestamp.hour
+        by_day_hour[(dow_js, hour)] += 1
+        by_weekday_messages[dow_js] += 1
 
     chronological = []
     for label in sorted(months):
@@ -866,6 +873,16 @@ def aggregate_normalized_messages(
         )
 
     metadata = summarize_metadata(messages)
+    total_calendar_days = metadata["totalCalendarDays"] or 1
+    total_weeks = total_calendar_days / 7.0
+    weekday_averages = [
+        round(by_weekday_messages.get(dow_js, 0) / total_weeks, 1)
+        for dow_js in range(7)
+    ]
+    heatmap = [
+        [day, hour, count]
+        for (day, hour), count in sorted(by_day_hour.items())
+    ]
     return {
         "schemaVersion": 1,
         "generatedAt": dt.datetime.now().isoformat(timespec="seconds"),
@@ -882,6 +899,8 @@ def aggregate_normalized_messages(
         },
         "topWords": [[word, count] for word, count in words.most_common(100)],
         "topEmojis": [[emoji, count] for emoji, count in emojis.most_common(75)],
+        "weekdayAverages": weekday_averages,
+        "heatmap": heatmap,
         "monthsByMessageCount": sorted(chronological, key=lambda month: month["messages"], reverse=True),
         "monthsChronological": chronological,
     }
